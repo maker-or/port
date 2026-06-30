@@ -1,0 +1,537 @@
+---
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BROKE - a clock face that collapses into a soft-body physics animation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Averia+Serif+Libre:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>BROKE</title>
+  </head>
+  <body class="h-full overflow-hidden bg-[#CECAC9]">
+    <main class="relative h-screen w-screen overflow-hidden bg-[#CECAC9]">
+      <canvas id="broke-canvas" class="block h-full w-full"></canvas>
+
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 p-4 sm:p-6"
+      >
+        <a
+          href="/"
+          aria-label="Back home"
+          class="pointer-events-auto grid size-11 place-items-center rounded-full bg-black text-xl font-black leading-none text-[#CECAC9] transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-[#CECAC9]"
+        >
+          ‹
+        </a>
+
+        <div class="pointer-events-auto flex items-center gap-2">
+          <button
+            id="break-button"
+            class="grid size-11 place-items-center rounded-full bg-black font-['Archivo_Black'] text-[0.68rem] uppercase tracking-[0.06em] text-white transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-[#CECAC9]"
+            type="button"
+          >
+            hit
+          </button>
+          <button
+            id="reset-button"
+            class="grid size-11 place-items-center rounded-full bg-[#E60000] font-['Archivo_Black'] text-[0.62rem] uppercase tracking-[0.04em] text-black transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 focus:ring-offset-[#CECAC9]"
+            type="button"
+          >
+            reset
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      import Matter from "matter-js";
+
+      const { Body, Bodies, Composite, Constraint, Engine, Events, Runner, Vector } =
+        Matter;
+
+      const canvas = document.getElementById("broke-canvas");
+      const ctx = canvas.getContext("2d");
+      const breakButton = document.getElementById("break-button");
+      const resetButton = document.getElementById("reset-button");
+
+      const category = {
+        membrane: 0x0001,
+        letters: 0x0002,
+        hands: 0x0004,
+        floor: 0x0008,
+      };
+
+      const vertexCount = 12;
+      const particlesPerEdge = 7;
+      const handAngles = {
+        short: Math.PI * (7 / 6),
+        long: Math.PI * (11 / 6),
+      };
+      const loopDuration = 11.5;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let clockRadius = 260;
+      let center = { x: 0, y: 0 };
+      let engine;
+      let runner;
+      let floor;
+      let membrane = [];
+      let membraneConstraints = [];
+      let visualMembrane = [];
+      let hands = [];
+      let activeHandSegments = [];
+      let broken = false;
+      let elapsed = 0;
+      let lastFrame = performance.now();
+      let autoBreakTimer;
+
+      function sizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        clockRadius = Math.min(width, height) * (width < 640 ? 0.31 : 0.34);
+        center = { x: width / 2, y: height * 0.48 };
+      }
+
+      function makeEngine() {
+        engine = Engine.create({
+          positionIterations: 12,
+          velocityIterations: 10,
+          constraintIterations: 5,
+          enableSleeping: false,
+        });
+        engine.gravity.y = 1.05;
+        runner = Runner.create();
+      }
+
+      function buildScene() {
+        if (runner) Runner.stop(runner);
+        makeEngine();
+
+        broken = false;
+        elapsed = 0;
+        membrane = [];
+        membraneConstraints = [];
+        visualMembrane = [];
+        hands = [];
+        activeHandSegments = [];
+        sizeCanvas();
+
+        floor = Bodies.rectangle(width / 2, height + 26, width * 3, 72, {
+          isStatic: true,
+          friction: 0.9,
+          collisionFilter: {
+            category: category.floor,
+            mask: category.membrane | category.letters,
+          },
+        });
+        Composite.add(engine.world, floor);
+
+        createMembrane();
+        createHands();
+        createVisualMembrane();
+        pinInitialClock();
+
+        Events.on(engine, "beforeUpdate", () => {
+          if (!broken) return;
+          elapsed += 1 / 60;
+          stirHands();
+          deformMembraneWithHands();
+        });
+
+        Runner.run(runner, engine);
+        window.clearTimeout(autoBreakTimer);
+        autoBreakTimer = window.setTimeout(breakClock, 1000);
+      }
+
+      function createMembrane() {
+        const step = (Math.PI * 2) / vertexCount;
+
+        for (let i = 0; i < vertexCount; i += 1) {
+          const a = Math.PI + i * step;
+          const b = Math.PI + ((i + 1) % vertexCount) * step;
+          const start = {
+            x: center.x + Math.cos(a) * clockRadius,
+            y: center.y + Math.sin(a) * clockRadius,
+          };
+          const end = {
+            x: center.x + Math.cos(b) * clockRadius,
+            y: center.y + Math.sin(b) * clockRadius,
+          };
+
+          for (let j = 0; j < particlesPerEdge; j += 1) {
+            const t = j / particlesPerEdge;
+            const x = start.x + (end.x - start.x) * t;
+            const y = start.y + (end.y - start.y) * t;
+            const particle = Bodies.circle(x, y, 12, {
+              isStatic: true,
+              friction: 0.18,
+              restitution: 0.08,
+              density: 0.012,
+              collisionFilter: {
+                category: category.membrane,
+                mask: category.membrane | category.letters | category.hands | category.floor,
+              },
+            });
+            membrane.push(particle);
+          }
+        }
+
+        for (let i = 0; i < membrane.length; i += 1) {
+          const next = membrane[(i + 1) % membrane.length];
+          const length = Vector.magnitude(Vector.sub(membrane[i].position, next.position));
+          membraneConstraints.push(
+            Constraint.create({
+              bodyA: membrane[i],
+              bodyB: next,
+              length: length * 0.92,
+              stiffness: 0.58,
+              damping: 0.11,
+            }),
+          );
+        }
+
+        for (let i = 0; i < membrane.length; i += 1) {
+          const opposite = membrane[(i + membrane.length / 2) % membrane.length];
+          membraneConstraints.push(
+            Constraint.create({
+              bodyA: membrane[i],
+              bodyB: opposite,
+              length: clockRadius * 1.96,
+              stiffness: 0.012,
+              damping: 0.035,
+            }),
+          );
+        }
+
+        Composite.add(engine.world, [...membrane, ...membraneConstraints]);
+      }
+
+
+
+      function createHands() {
+        hands = [
+          Bodies.rectangle(center.x, center.y, clockRadius * 0.84, 18, {
+            isStatic: true,
+            chamfer: { radius: 9 },
+            collisionFilter: { category: category.hands, mask: category.membrane | category.letters },
+          }),
+          Bodies.rectangle(center.x, center.y, clockRadius * 1.04, 14, {
+            isStatic: true,
+            chamfer: { radius: 7 },
+            collisionFilter: { category: category.hands, mask: category.membrane | category.letters },
+          }),
+        ];
+        Composite.add(engine.world, hands);
+        placeHand(hands[0], clockRadius * 0.84, handAngles.short);
+        placeHand(hands[1], clockRadius * 1.04, handAngles.long);
+        activeHandSegments = hands.map((hand) => hand.plugin);
+      }
+
+      function createVisualMembrane() {
+        const pointCount = 132;
+        visualMembrane = [];
+
+        for (let i = 0; i < pointCount; i += 1) {
+          const angle = Math.PI + (i / pointCount) * Math.PI * 2;
+          const radius = dodecagonRadiusAt(angle) * 0.97;
+          const x = center.x + Math.cos(angle) * radius;
+          const y = center.y + Math.sin(angle) * radius;
+          visualMembrane.push({
+            angle,
+            restRadius: radius,
+            x,
+            y,
+            vx: 0,
+            vy: 0,
+          });
+        }
+      }
+
+      function pinInitialClock() {
+        const pinStiffness = 0.98;
+        const pins = membrane.map((particle) =>
+          Constraint.create({
+            bodyA: particle,
+            pointB: { x: particle.position.x, y: particle.position.y },
+            length: 0,
+            stiffness: pinStiffness,
+          }),
+        );
+
+
+
+        Composite.add(engine.world, pins);
+        engine.world.plugin.initialPins = pins;
+      }
+
+      function breakClock() {
+        if (broken) return;
+        broken = true;
+        window.clearTimeout(autoBreakTimer);
+
+        const pins = engine.world.plugin.initialPins || [];
+        pins.forEach((pin) => Composite.remove(engine.world, pin));
+        membrane.forEach((particle) => {
+          Body.setStatic(particle, false);
+          Body.setVelocity(particle, {
+            x: (particle.position.x - center.x) * 0.006,
+            y: -1.5 + (particle.position.y - center.y) * 0.002,
+          });
+        });
+
+      }
+
+      function placeHand(hand, length, angle) {
+        const base = { x: center.x, y: center.y };
+        const tip = {
+          x: center.x + Math.cos(angle) * length,
+          y: center.y + Math.sin(angle) * length,
+        };
+        const next = {
+          x: center.x + Math.cos(angle) * (length / 2),
+          y: center.y + Math.sin(angle) * (length / 2),
+        };
+        Body.setPosition(hand, next);
+        Body.setAngle(hand, angle);
+        hand.plugin = { ...hand.plugin, length, base, tip };
+      }
+
+      function stirHands() {
+        const phase = (elapsed / loopDuration) * Math.PI * 2;
+        const breakEase = easeOutCubic(Math.min(elapsed / 2.4, 1));
+        const shortAngle =
+          handAngles.short +
+          breakEase *
+            (phase * 0.64 + Math.sin(phase - 0.45) * 0.86 + Math.sin(phase * 2 + 0.8) * 0.18);
+        const longAngle =
+          handAngles.long +
+          breakEase *
+            (-phase * 0.48 + Math.sin(phase + 0.7) * 1.18 - Math.sin(phase * 2 - 0.4) * 0.22);
+
+        placeHand(hands[0], clockRadius * 0.84, shortAngle);
+        placeHand(hands[1], clockRadius * 1.04, longAngle);
+        activeHandSegments = hands.map((hand) => hand.plugin);
+      }
+
+      function deformMembraneWithHands() {
+        const breakEase = easeOutCubic(Math.min(elapsed / 2.4, 1));
+        const influence = Math.max(42, clockRadius * 0.15);
+        const tipInfluence = Math.max(82, clockRadius * 0.27);
+
+        activeHandSegments.forEach((segment, index) => {
+          if (!segment?.base || !segment?.tip) return;
+
+          membrane.forEach((particle) => {
+            const nearest = closestPointOnSegment(particle.position, segment.base, segment.tip);
+            const delta = Vector.sub(particle.position, nearest.point);
+            const distance = Math.max(Vector.magnitude(delta), 1);
+            const handDirection = Vector.normalise(Vector.sub(segment.tip, segment.base));
+            const outward = Vector.normalise(Vector.sub(particle.position, center));
+
+            if (nearest.t > 0.48 && distance < influence) {
+              const strength = ((influence - distance) / influence) ** 2;
+              const force = Vector.mult(Vector.normalise(delta), strength * 0.0028 * breakEase);
+              Body.applyForce(particle, particle.position, force);
+              Body.setVelocity(particle, Vector.add(particle.velocity, Vector.mult(force, 120)));
+            }
+
+            const tipDelta = Vector.sub(particle.position, segment.tip);
+            const tipDistance = Math.max(Vector.magnitude(tipDelta), 1);
+            if (tipDistance < tipInfluence) {
+              const stretch = ((tipInfluence - tipDistance) / tipInfluence) ** 2;
+              const force = Vector.mult(
+                Vector.normalise(Vector.add(handDirection, Vector.mult(outward, 0.7))),
+                stretch * (index === 0 ? 0.0034 : 0.0042) * breakEase,
+              );
+              Body.applyForce(particle, particle.position, force);
+              Body.setVelocity(particle, Vector.add(particle.velocity, Vector.mult(force, 130)));
+            }
+          });
+        });
+      }
+
+      function updateVisualMembrane(dt) {
+        const segments = hands.map((hand) => hand.plugin).filter(Boolean);
+        const breakEase = broken ? easeInOutCubic(Math.min(elapsed / 2.8, 1)) : 0;
+        const phase = (elapsed / loopDuration) * Math.PI * 2;
+        const sag = breakEase * (38 + Math.sin(phase - 0.6) * 11);
+        const visualCenter = { x: center.x, y: center.y + sag };
+
+        visualMembrane.forEach((point) => {
+          let targetRadius = point.restRadius;
+          let tangentShear = 0;
+
+          segments.forEach((segment, index) => {
+            const handAngle = Math.atan2(segment.tip.y - segment.base.y, segment.tip.x - segment.base.x);
+            const angleDistance = Math.abs(shortestAngle(point.angle, handAngle));
+            const oppositeDistance = Math.abs(shortestAngle(point.angle, handAngle + Math.PI));
+            const tipPeak = Math.exp(-((angleDistance / 0.34) ** 2));
+            const shaftPull = Math.exp(-((angleDistance / 0.78) ** 2));
+            const backPinch = Math.exp(-((oppositeDistance / 0.62) ** 2));
+
+            if (broken) {
+              targetRadius += tipPeak * clockRadius * (index === 0 ? 0.32 : 0.42) * breakEase;
+              targetRadius += shaftPull * clockRadius * 0.08 * breakEase;
+              targetRadius -= backPinch * clockRadius * 0.1 * breakEase;
+              tangentShear += Math.sin(phase + index * 1.2) * tipPeak * 12 * breakEase;
+            }
+          });
+
+          const bottom = Math.max(0, Math.sin(point.angle));
+          const wobble = broken
+            ? (Math.sin(point.angle * 4 + phase * 1.6) * 4 + Math.sin(point.angle * 7 - phase) * 2.5) *
+              breakEase
+            : 0;
+          const targetX =
+            visualCenter.x +
+            Math.cos(point.angle) * (targetRadius + wobble) +
+            Math.cos(point.angle + Math.PI / 2) * tangentShear;
+          const targetY =
+            visualCenter.y +
+            Math.sin(point.angle) * (targetRadius + wobble + bottom * sag * 0.45) +
+            Math.sin(point.angle + Math.PI / 2) * tangentShear;
+
+          if (!broken) {
+            point.x = targetX;
+            point.y = targetY;
+            point.vx = 0;
+            point.vy = 0;
+            return;
+          }
+
+          const stiffness = 24;
+          const damping = 0.9;
+          point.vx = (point.vx + (targetX - point.x) * stiffness * dt) * damping;
+          point.vy = (point.vy + (targetY - point.y) * stiffness * dt) * damping;
+          point.x += point.vx;
+          point.y += point.vy;
+        });
+      }
+
+      function dodecagonRadiusAt(angle) {
+        const sideAngle = (Math.PI * 2) / vertexCount;
+        const local = ((((angle - Math.PI) % sideAngle) + sideAngle) % sideAngle) - sideAngle / 2;
+        return clockRadius * Math.cos(sideAngle / 2) / Math.cos(local);
+      }
+
+      function shortestAngle(a, b) {
+        return Math.atan2(Math.sin(a - b), Math.cos(a - b));
+      }
+
+      function easeOutCubic(value) {
+        return 1 - (1 - value) ** 3;
+      }
+
+      function easeInOutCubic(value) {
+        return value < 0.5 ? 4 * value ** 3 : 1 - ((-2 * value + 2) ** 3) / 2;
+      }
+
+      function closestPointOnSegment(point, start, end) {
+        const segment = Vector.sub(end, start);
+        const segmentLengthSq = Vector.dot(segment, segment);
+        const rawT = segmentLengthSq === 0 ? 0 : Vector.dot(Vector.sub(point, start), segment) / segmentLengthSq;
+        const t = Math.max(0, Math.min(1, rawT));
+        return {
+          point: Vector.add(start, Vector.mult(segment, t)),
+          t,
+        };
+      }
+
+
+
+      function render() {
+        const now = performance.now();
+        const dt = Math.min(48, now - lastFrame) / 1000;
+        lastFrame = now;
+
+        if (!broken) {
+          const pulse = Math.sin(now * 0.004) * 0.006;
+          placeHand(hands[0], clockRadius * 0.84, handAngles.short + pulse);
+          placeHand(hands[1], clockRadius * 1.04, handAngles.long - pulse);
+        }
+        updateVisualMembrane(dt);
+
+        ctx.fillStyle = "#CECAC9";
+        ctx.fillRect(0, 0, width, height);
+
+        drawMembrane();
+        drawHand(hands[0], clockRadius * 0.84, 18);
+        drawHand(hands[1], clockRadius * 1.04, 14);
+        drawAnchor();
+
+        requestAnimationFrame(render);
+      }
+
+      function drawMembrane() {
+        if (!visualMembrane.length) return;
+        ctx.beginPath();
+        ctx.moveTo(visualMembrane[0].x, visualMembrane[0].y);
+        for (let i = 1; i < visualMembrane.length; i += 1) {
+          const prev = visualMembrane[i - 1];
+          const point = visualMembrane[i];
+          ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + point.x) / 2, (prev.y + point.y) / 2);
+        }
+        const last = visualMembrane[visualMembrane.length - 1];
+        const first = visualMembrane[0];
+        ctx.quadraticCurveTo(last.x, last.y, (last.x + first.x) / 2, (last.y + first.y) / 2);
+        ctx.closePath();
+        ctx.fillStyle = "#E60000";
+        ctx.fill();
+      }
+
+
+
+      function drawHand(hand, length, thickness) {
+        ctx.save();
+        ctx.translate(hand.position.x, hand.position.y);
+        ctx.rotate(hand.angle);
+        ctx.fillStyle = "#050505";
+        ctx.fillRect(-length / 2, -thickness / 2, length, thickness);
+        ctx.beginPath();
+        ctx.moveTo(length / 2 - thickness * 0.75, -thickness * 1.9);
+        ctx.lineTo(length / 2 + thickness * 2.4, 0);
+        ctx.lineTo(length / 2 - thickness * 0.75, thickness * 1.9);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawAnchor() {
+        ctx.beginPath();
+        ctx.arc(center.x, center.y, Math.max(12, clockRadius * 0.052), 0, Math.PI * 2);
+        ctx.fillStyle = "#CECAC9";
+        ctx.fill();
+      }
+
+      function resetClock() {
+        buildScene();
+      }
+
+      breakButton.addEventListener("click", breakClock);
+      resetButton.addEventListener("click", resetClock);
+      window.addEventListener("resize", buildScene);
+
+      buildScene();
+      requestAnimationFrame(render);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,208 @@
+---
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sphere Transition</title>
+  </head>
+  <body class="m-0 p-0 overflow-hidden">
+    <div id="canvas-container" class="absolute inset-0 w-full h-full"></div>
+
+    <script>
+      import * as THREE from 'three';
+
+      async function init() {
+        const container = document.getElementById('canvas-container');
+        if (!container) return;
+        
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        
+        // Camera: Perspective, Very low FOV (~30°), Centered, Constant zoom
+        // Placed at z=28 so a sphere of radius 5 occupies roughly 65% of the frame height
+        const camera = new THREE.PerspectiveCamera(30, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 28;
+
+        const radius = 5;
+        const earthGroup = new THREE.Group();
+        // Initial rotation to center some landmass
+        earthGroup.rotation.y = -Math.PI / 2;
+        scene.add(earthGroup);
+
+        // Materials (flat, no lighting, linear easing for opacity)
+        const baseOpacity = 0.85;
+        const continentMat = new THREE.LineBasicMaterial({ 
+            color: 0xff0000, transparent: true, opacity: 1.0, blending: THREE.AdditiveBlending 
+        });
+        const baseGridMat = new THREE.LineBasicMaterial({ 
+            color: 0xff0000, transparent: true, opacity: baseOpacity, blending: THREE.AdditiveBlending 
+        });
+        const lod1GridMat = new THREE.LineBasicMaterial({ 
+            color: 0xff0000, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending 
+        });
+        const lod2GridMat = new THREE.LineBasicMaterial({ 
+            color: 0xff0000, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending 
+        });
+        const outerCircleMat = new THREE.LineBasicMaterial({ 
+            color: 0xff0000, transparent: true, opacity: baseOpacity, blending: THREE.AdditiveBlending 
+        });
+
+        // Outer Circle (Static, remains visible, does not rotate)
+        const outerCircleGeo = new THREE.EdgesGeometry(new THREE.CircleGeometry(radius, 64));
+        const outerCircle = new THREE.LineSegments(outerCircleGeo, outerCircleMat);
+        scene.add(outerCircle);
+
+        // Utility to convert lat/lon to Vector3
+        function getVertex(lat, lon, radius) {
+          const phi = (90 - lat) * (Math.PI / 180);
+          const theta = (lon + 180) * (Math.PI / 180);
+          const x = -(radius * Math.sin(phi) * Math.cos(theta));
+          const z = (radius * Math.sin(phi) * Math.sin(theta));
+          const y = (radius * Math.cos(phi));
+          return new THREE.Vector3(x, y, z);
+        }
+
+        // 1. Fetch and build Continents (White vector paths)
+        try {
+          const res = await fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json");
+          const geoData = await res.json();
+          const continentsGeo = new THREE.BufferGeometry();
+          const continentVertices = [];
+
+          geoData.features.forEach(feature => {
+            if (feature.geometry) {
+              const type = feature.geometry.type;
+              const coordinates = feature.geometry.coordinates;
+
+              const addLine = (points) => {
+                for (let i = 0; i < points.length - 1; i++) {
+                  const p1 = getVertex(points[i][1], points[i][0], radius);
+                  const p2 = getVertex(points[i+1][1], points[i+1][0], radius);
+                  continentVertices.push(p1.x, p1.y, p1.z);
+                  continentVertices.push(p2.x, p2.y, p2.z);
+                }
+              };
+
+              if (type === 'Polygon') {
+                coordinates.forEach(addLine);
+              } else if (type === 'MultiPolygon') {
+                coordinates.forEach(polygon => polygon.forEach(addLine));
+              }
+            }
+          });
+
+          continentsGeo.setAttribute('position', new THREE.Float32BufferAttribute(continentVertices, 3));
+          const continents = new THREE.LineSegments(continentsGeo, continentMat);
+          earthGroup.add(continents);
+        } catch (e) {
+          console.error("Failed to load map data", e);
+        }
+
+        // 2. Wireframe Grid
+        // Increasing subdivision by distributing rings into base, lod1, lod2
+        const baseVertices = [];
+        const lod1Vertices = [];
+        const lod2Vertices = [];
+
+        const divisions = 48; // Must be multiple of 4
+
+        // Longitude Lines
+        for (let i = 0; i < divisions; i++) {
+          const lon = -180 + i * (360 / divisions);
+          const targetVertices = (i % 4 === 0) ? baseVertices : ((i % 2 === 0) ? lod1Vertices : lod2Vertices);
+          
+          for (let j = 0; j < 60; j++) {
+            const lat1 = -90 + j * (180 / 60);
+            const lat2 = -90 + (j + 1) * (180 / 60);
+            const p1 = getVertex(lat1, lon, radius);
+            const p2 = getVertex(lat2, lon, radius);
+            targetVertices.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+          }
+        }
+
+        // Latitude Lines
+        for (let i = 1; i < divisions; i++) {
+          const lat = -90 + i * (180 / divisions);
+          if (Math.abs(lat) > 85) continue; // skip very tiny poles
+          
+          const targetVertices = (i % 4 === 0) ? baseVertices : ((i % 2 === 0) ? lod1Vertices : lod2Vertices);
+
+          for (let j = 0; j < 60; j++) {
+            const lon1 = -180 + j * (360 / 60);
+            const lon2 = -180 + (j + 1) * (360 / 60);
+            const p1 = getVertex(lat, lon1, radius);
+            const p2 = getVertex(lat, lon2, radius);
+            targetVertices.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+          }
+        }
+
+        const createLineSegments = (vertices, material) => {
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+          return new THREE.LineSegments(geo, material);
+        };
+
+        earthGroup.add(createLineSegments(baseVertices, baseGridMat));
+        earthGroup.add(createLineSegments(lod1Vertices, lod1GridMat));
+        earthGroup.add(createLineSegments(lod2Vertices, lod2GridMat));
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Animation Loop Variables
+        const duration = 12.0; // Slowed down from 2.73s to 12s for a luxurious, smooth experience
+        const clock = new THREE.Clock();
+        const yRotationSpeed = 0.5; // Constant relaxing rotation speed
+
+        // Linear interpolation utility
+        function inverseLerp(min, max, v) { 
+          return Math.max(0, Math.min(1, (v - min) / (max - min))); 
+        }
+
+        // Smoother easing curve (Ease In Out Sine) for more elegant transitions
+        function easeInOut(t) {
+          return -(Math.cos(Math.PI * t) - 1) / 2;
+        }
+
+        renderer.setAnimationLoop(() => {
+          const delta = clock.getDelta();
+          const time = clock.getElapsedTime();
+          
+          const loopTime = time % duration;
+
+          // Constant angular velocity
+          earthGroup.rotation.y += yRotationSpeed * delta;
+
+          // Morph interpolations (now much slower and smoother)
+          // Phase 2: 3.0s to 5.0s -> Continents fade out smoothly
+          const continentProgress = inverseLerp(3.0, 5.0, loopTime);
+          continentMat.opacity = 1.0 - easeInOut(continentProgress);
+          
+          // Phase 3: 4.0s to 7.0s -> First subdivision rings interpolate in
+          const lod1Progress = inverseLerp(4.0, 7.0, loopTime);
+          lod1GridMat.opacity = easeInOut(lod1Progress) * baseOpacity;
+          
+          // Phase 4: 6.5s to 9.5s -> Final highest density rings interpolate in
+          const lod2Progress = inverseLerp(6.5, 9.5, loopTime);
+          lod2GridMat.opacity = easeInOut(lod2Progress) * baseOpacity;
+
+          renderer.render(scene, camera);
+        });
+      }
+
+      init();
+    </script>
+  </body>
+</html>

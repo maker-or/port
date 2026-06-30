@@ -1,0 +1,339 @@
+---
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Experimental welcome — rolling admission ticket." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Gothic:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>/welcome</title>
+    <style>
+      .machine {
+        width: 354px;
+        height: 513px;
+        background: #F7F3F2;
+        position: relative;
+        overflow: clip;
+      }
+
+      .inner {
+        position: absolute;
+        left: 14px;
+        top: 9px;
+        width: 327px;
+        height: 492px;
+        background: #1C1C1C30;
+        border-radius: 10px;
+        overflow: clip;
+      }
+
+      .bill-area {
+        position: absolute;
+        left: 70px;
+        top: 103px;
+        width: 187px;
+        height: 316.5px;
+      }
+
+      .bill {
+        position: absolute;
+        left: 0;
+        top: -260px;
+        width: 187px;
+        height: 309px;
+        background-image: linear-gradient(in oklab 180deg, oklab(65.2% 0.209 0.105) 0%, oklab(44.9% 0.140 0.069) 100%);
+        box-shadow:
+          0 4px 12px -2px rgb(0 0 0 / 0.4),
+          inset 0 0 0 1px rgb(255 255 255 / 0.08);
+        overflow: clip;
+        will-change: transform;
+      }
+
+      .bill-text {
+        position: absolute;
+        left: 127px;
+        top: 39px;
+        font-family: "League Gothic", system-ui, sans-serif;
+        font-size: 54.63px;
+        line-height: 66px;
+        font-weight: 400;
+        color: #FFC300;
+        transform: rotate(90deg);
+        transform-origin: 0% 0%;
+        white-space: pre-wrap;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 231px;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      .zigzag {
+        position: absolute;
+        left: 0;
+        top: 309px;
+        width: 187px;
+        height: 7.5px;
+        overflow: visible;
+        display: block;
+      }
+
+      .admission {
+        position: absolute;
+        left: 49px;
+        top: 72px;
+        width: 229px;
+        height: 31px;
+        background: #ED0F13;
+        border-radius: 29px;
+        outline: 1px solid #FF2323;
+        box-shadow:
+          #00000070 0px -5px 4px inset,
+          #000000A6 0px 4px 4px inset,
+          #0000007D 0px 4px 7.8px;
+        cursor: pointer;
+        transition: transform 0.1s ease;
+      }
+
+      .admission:active {
+        transform: translateY(1px);
+      }
+
+      .lever {
+        position: absolute;
+        left: 276px;
+        top: 56px;
+        width: 33.5px;
+        height: 35px;
+        cursor: pointer;
+        will-change: transform;
+        transform-origin: 50% 50%;
+      }
+
+      .small-yellow {
+        position: absolute;
+        left: 300px;
+        top: 54px;
+        width: 21px;
+        height: 9px;
+        background: #FFC300;
+        border-radius: 11px;
+        box-shadow: #00000040 0px 4px 4px inset;
+        pointer-events: none;
+      }
+
+      .paper-grain {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+        background-size: 3px 3px;
+        pointer-events: none;
+        mix-blend-mode: screen;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-[#F7F3F2] text-[#1C1C1C] flex items-center justify-center">
+    <div class="flex flex-col items-center gap-6">
+      <!-- Machine: exact 354×513 from Paper C3-0 -->
+      <div id="machine" class="machine">
+        <div class="inner">
+          <!-- Bill area: exact position from C5-0 -->
+          <div class="bill-area">
+            <div id="bill" class="bill">
+              <!-- WELCOME text: exact from CJ-0 -->
+              <div class="bill-text">WELCOME</div>
+
+              <!-- Paper grain texture -->
+              <div class="paper-grain"></div>
+
+              <!-- Zigzag ticket edge: exact from C8-0 / C9-0, 187×7.5 -->
+              <svg
+                class="zigzag"
+                viewBox="0 0 187 7.5"
+                width="187"
+                height="7.5"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M0.000 0.000C0.000 0.000 7.000 7.500 7.000 7.500C7.000 7.500 17.000 0.000 17.000 0.000C17.000 0.000 27.500 7.500 27.500 7.500C27.500 7.500 35.000 0.000 35.000 0.000C35.000 0.000 45.000 7.500 45.000 7.500C45.000 7.500 52.500 0.000 52.500 0.000C52.500 0.000 62.000 7.500 62.000 7.500C62.000 7.500 68.500 0.000 68.500 0.000C68.500 0.000 78.000 7.500 78.000 7.500C78.000 7.500 84.500 0.000 84.500 0.000C84.500 0.000 93.000 7.500 93.000 7.500C93.000 7.500 100.500 0.000 100.500 0.000C100.500 0.000 107.000 7.500 107.000 7.500C107.000 7.500 116.000 0.000 116.000 0.000C116.000 0.000 123.000 7.500 123.000 7.500C123.000 7.500 130.000 0.000 130.000 0.000C130.000 0.000 137.000 7.500 137.000 7.500C137.000 7.500 142.000 0.000 142.000 0.000C142.000 0.000 149.500 7.500 149.500 7.500C149.500 7.500 156.000 0.000 156.000 0.000C156.000 0.000 162.500 7.500 162.500 7.500C162.500 7.500 169.000 0.000 169.000 0.000C169.000 0.000 174.500 7.500 174.500 7.500C174.500 7.500 180.500 0.000 180.500 0.000C180.500 0.000 185.500 7.500 185.500 7.500C185.500 7.500 187.000 0.000 187.000 0.000C187.000 0.000 0.000 0.000 0.000 0.000Z"
+                  fillRule="nonzero"
+                  fill="#9B2121"
+                />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Admission bar: exact from CE-0 -->
+          <div id="admission" class="admission"></div>
+
+          <!-- Red lever (the "wheeler"): exact from CC-0 / CD-0 -->
+          <svg id="lever" class="lever" viewBox="0 0 33.5 35" width="33.5" height="35" xmlns="http://www.w3.org/2000/svg">
+            <path
+              fillRule="nonzero"
+              d="M26.5 4.5C22.634 4.5 19.5 7.634 19.5 11.5C19.5 11.5 19.5 25.25 19.5 25.25C19.5 27.836 18.473 30.316 16.644 32.144C14.816 33.973 12.336 35 9.75 35C9.75 35 3 35 3 35C1.343 35 0 33.657 0 32C0 32 0 32 0 32C0 30.343 1.343 29 3 29C3 29 7 29 7 29C8.857 29 10.637 28.263 11.95 26.95C13.263 25.637 14 23.857 14 22C14 22 14 9.75 14 9.75C14 4.365 18.365 0 23.75 0C23.75 0 31.25 0 31.25 0C31.847 0 32.419 0.237 32.841 0.659C33.263 1.081 33.5 1.653 33.5 2.25C33.5 2.25 33.5 2.25 33.5 2.25C33.5 2.847 33.263 3.419 32.841 3.841C32.419 4.263 31.847 4.5 31.25 4.5C31.25 4.5 26.5 4.5 26.5 4.5Z"
+              fill="#ED0F13"
+            />
+          </svg>
+
+          <!-- Small yellow accent: exact from CF-0 -->
+          <div class="small-yellow"></div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex items-center gap-3 text-sm tracking-[2px] text-[#816b60]">
+        <button
+          id="roll-btn"
+          class="px-6 py-2 rounded-full border border-[#d4c9c1] hover:bg-white/60 active:bg-white/90 transition-colors"
+        >
+          ROLL TICKET
+        </button>
+        <button
+          id="reset-btn"
+          class="px-4 py-2 rounded-full text-[#a6958b] hover:text-[#816b60] transition-colors"
+        >
+          RESET
+        </button>
+      </div>
+    </div>
+
+    <script>
+      import { gsap } from "gsap";
+
+      const bill = document.getElementById("bill");
+      const lever = document.getElementById("lever");
+      const admission = document.getElementById("admission");
+      const rollBtn = document.getElementById("roll-btn");
+      const resetBtn = document.getElementById("reset-btn");
+
+      let timeline = null;
+      let isRolled = false;
+      let isReady = false;
+
+      function setIdleState() {
+        gsap.set(bill, {
+          top: -260,
+          y: -18,
+          x: 0,
+          rotation: -3,
+          scale: 0.94,
+          transformOrigin: "50% 0%"
+        });
+        gsap.set(lever, {
+          rotation: 0,
+          x: 0,
+          y: 0,
+          scale: 1,
+          transformOrigin: "50% 50%"
+        });
+        gsap.set(admission, { scale: 1 });
+      }
+
+      function createRollTimeline() {
+        if (timeline) timeline.kill();
+
+        setIdleState();
+        isReady = true;
+
+        timeline = gsap.timeline({
+          defaults: { ease: "power2.out" },
+          onComplete: () => {
+            isRolled = true;
+            timeline = null;
+          }
+        });
+
+        timeline.to(admission, { scaleX: 0.97, scaleY: 0.93, duration: 0.08, ease: "power1.in" }, 0);
+        timeline.to(admission, { scaleX: 1, scaleY: 1, duration: 0.22, ease: "back.out(2.6)" }, 0.08);
+
+        timeline.to(lever, { rotation: -12, x: -1, y: 1, duration: 0.1, ease: "power2.in" }, 0);
+        timeline.to(lever, { rotation: 22, duration: 0.12, ease: "sine.inOut" }, 0.1);
+        timeline.to(lever, { rotation: -6, duration: 0.08, ease: "sine.out" }, 0.22);
+        timeline.to(lever, { rotation: 710, x: 0, y: 0, duration: 1.2, ease: "expo.out" }, 0.28);
+
+        timeline.to(bill, {
+          top: 18,
+          y: 0,
+          scale: 1,
+          rotation: 0,
+          duration: 1.05,
+          ease: "expo.out"
+        }, 0.18);
+
+        timeline.to(bill, { x: 8, duration: 0.1, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0.58);
+        timeline.to(bill, { y: -6, duration: 0.14, ease: "sine.out" }, 1.04);
+        timeline.to(bill, { y: 0, duration: 0.26, ease: "back.out(2.8)" }, 1.18);
+        timeline.to(bill, { rotation: 1.2, duration: 0.08, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.0);
+        timeline.to(lever, { rotation: "+=18", duration: 0.14, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.18);
+
+        return timeline;
+      }
+
+      function rollTicket() {
+        if (timeline && timeline.isActive()) return;
+
+        if (isRolled) {
+          gsap.timeline()
+            .to(lever, { rotation: "+=120", duration: 0.2, ease: "power2.out" })
+            .to(bill, { y: -5, duration: 0.08, ease: "sine.inOut" }, 0)
+            .to(bill, { y: 0, duration: 0.22, ease: "back.out(2.4)" }, 0.08);
+          return;
+        }
+
+        createRollTimeline();
+      }
+
+      function resetTicket() {
+        if (timeline && timeline.isActive()) timeline.kill();
+        timeline = null;
+        isRolled = false;
+        isReady = false;
+        setIdleState();
+      }
+
+      // Wire interactions — lever is the "wheeler" on top right
+      rollBtn.addEventListener("click", rollTicket);
+      admission.addEventListener("click", rollTicket);
+      lever.addEventListener("click", () => {
+        if (!isRolled) {
+          rollTicket();
+        } else {
+          gsap.timeline()
+            .to(lever, { rotation: "+=180", duration: 0.22, ease: "power2.out" })
+            .to(bill, { x: 3, duration: 0.08, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.04);
+        }
+      });
+      resetBtn.addEventListener("click", resetTicket);
+
+      // Keyboard: R to roll, Esc to reset
+      document.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() === "r") { e.preventDefault(); rollTicket(); }
+        if (e.key === "Escape") { resetTicket(); }
+      });
+
+      // Auto-roll on load for the experimental feel
+      setTimeout(() => {
+        if (!isReady) createRollTimeline();
+      }, 420);
+
+      // Tiny console API for live tinkering
+      window.__welcomeMachine = {
+        roll: rollTicket,
+        reset: resetTicket,
+        spinLever: (deg = 360) => gsap.to(lever, { rotation: `+=${deg}`, duration: 0.6, ease: "power2.out" })
+      };
+    </script>
+  </body>
+</html>

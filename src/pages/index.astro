@@ -6,140 +6,322 @@ import "../styles/global.css";
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
-            content="Harshith Pasupuleti — software builder and maker."
+            content="Harshith Pasupuleti - animation experiments and interactive sketches."
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Averia+Serif+Libre:wght@700&display=swap"
             rel="stylesheet"
         />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <title>Harshith Pasupuleti</title>
+        <title>Harshith</title>
     </head>
-    <body
-        class="min-h-screen bg-[#f0efec] font-serif text-[#816b60] antialiased"
-    >
+    <body class="min-h-screen bg-[#f3efec] text-[#cbc7c5] antialiased">
         <main
-            class="grid min-h-screen grid-cols-1 px-6 py-10 sm:px-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] lg:px-[4.5vw] lg:py-[7vh]"
+            class="mx-auto min-h-screen w-full max-w-[1580px] px-5 py-10 sm:px-8 lg:px-10 lg:py-14"
         >
-            <section class="flex min-h-[82vh] flex-col">
-                <header>
-                    <h1
-                        class="font-serif text-4xl font-semibold leading-none tracking-[-0.035em] sm:text-6xl lg:text-[clamp(3.4rem,4vw,5.2rem)]"
-                    >
-                        Harshith pasupuleti
-                    </h1>
-                    <a
-                        href="mailto:harshith10295032@gmail.com"
-                        class="mt-3 inline-block font-serif text-xl font-semibold text-[#a6958b] transition-colors hover:text-[#816b60] sm:text-3xl lg:text-[clamp(1.55rem,2.15vw,2.8rem)]"
-                    >
-                        harshith10295032@gmail.com
-                    </a>
-                </header>
-
-                <div class="mt-20 space-y-20 lg:mt-[11vh] lg:space-y-[9vh]">
-                    <section aria-labelledby="today-heading">
-                        <h2
-                            id="today-heading"
-                            class="font-serif text-4xl font-semibold sm:text-5xl lg:text-[clamp(2.8rem,3.7vw,4.8rem)]"
-                        >
-                            Today
-                        </h2>
-                        <p
-                            class="mt-5 max-w-3xl font-serif text-xl font-semibold leading-[1.05] text-[#a6958b] sm:text-3xl lg:text-[clamp(1.8rem,2.5vw,3.2rem)]"
-                        >
-                            Working on <a
-                                href="https://www.pipper.dev/"
-                                class="decoration-from-font transition-colors hover:text-[#816b60]"
-                                target="_blank"
-                                rel="noopener noreferrer">pipper.dev</a
-                            >, a self-improving software
-                        </p>
-                    </section>
-
-                    <section aria-labelledby="work-heading">
-                        <h2
-                            id="work-heading"
-                            class="font-serif text-4xl font-semibold sm:text-5xl lg:text-[clamp(2.8rem,3.7vw,4.8rem)]"
-                        >
-                            Past work
-                        </h2>
-                        <ul
-                            class="mt-4 font-serif text-xl font-semibold leading-[1.08] text-[#a6958b] sm:text-3xl lg:text-[clamp(1.8rem,2.5vw,3.2rem)]"
-                        >
-                            <li>
-                                <a
-                                    href="https://orian-one.vercel.app/"
-                                    class="transition-colors hover:text-[#816b60]"
-                                    target="_blank"
-                                    rel="noopener noreferrer">Orian</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="https://npmx.dev/package/@polarish/ai"
-                                    class="transition-colors hover:text-[#816b60]"
-                                    target="_blank"
-                                    rel="noopener noreferrer">Polarish</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="https://openland-beta.vercel.app/"
-                                    class="transition-colors hover:text-[#816b60]"
-                                    target="_blank"
-                                    rel="noopener noreferrer">Openwispher</a
-                                >
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-
-                <nav
-                    aria-label="Social profiles"
-                    class="mt-auto flex items-center gap-5 pt-16 text-3xl"
+            <header class="mb-[18vh] sm:mb-[20vh]">
+                <h1
+                    class="font-['Averia_Serif_Libre'] text-[clamp(4.8rem,10vw,9.8rem)] font-bold leading-[0.82] tracking-[-0.055em]"
                 >
-                    <a
-                        href="https://x.com/pasupuleti73628"
-                        aria-label="X profile"
-                        class="transition-opacity hover:opacity-60"
-                        target="_blank"
-                        rel="noopener noreferrer">𝕏</a
-                    >
-                    <a
-                        href="https://github.com/maker-or"
-                        aria-label="GitHub profile"
-                        class="transition-opacity hover:opacity-60"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            class="size-8 fill-current"
-                        >
-                            <path
-                                d="M12 .7A11.3 11.3 0 0 0 8.4 22.8c.6.1.8-.2.8-.5v-2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.1 4.4 4.4 0 0 1 .1-3.1s1-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0c2.2-1.5 3.1-1.2 3.1-1.2a4.4 4.4 0 0 1 .1 3.1A4.7 4.7 0 0 1 19 11c0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.1c0 .3.2.7.8.5A11.3 11.3 0 0 0 12 .7Z"
-                            ></path>
-                        </svg>
-                    </a>
-                </nav>
-            </section>
+                    Harshith
+                </h1>
+            </header>
 
-            <aside
-                class="flex items-center justify-center py-16 lg:py-0"
-                aria-label="Portrait"
+            <section
+                aria-label="Animation experiments"
+                class="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6"
             >
-                <img
-                    src="/ch.png"
-                    alt="Illustrated portrait of Harshith Pasupuleti"
-                    class="h-auto w-full max-w-md object-contain lg:max-w-none"
-                />
-            </aside>
+                <a
+                    href="/broke"
+                    aria-label="Open BROKE clock animation"
+                    class="group block overflow-hidden rounded-[22px] bg-[#cbc7c5] p-[clamp(3.2rem,5.6vw,7.8rem)] transition-transform duration-500 ease-out hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#5d5c5d] focus:ring-offset-4 focus:ring-offset-[#f3efec]"
+                >
+                    <div
+                        class="relative mx-auto aspect-[1.08/1] w-full max-w-[720px] overflow-hidden rounded-[clamp(3.8rem,7vw,7.6rem)] bg-[#CECAC9]"
+                    >
+                        <canvas
+                            id="broke-preview"
+                            class="absolute inset-0 block h-full w-full"
+                            aria-hidden="true"></canvas>
+                    </div>
+                </a>
+
+                <a
+                    href="/sphere"
+                    aria-label="Open sphere transition animation"
+                    class="group block overflow-hidden rounded-[22px] bg-[#cbc7c5] p-[clamp(1.8rem,4vw,5rem)] transition-transform duration-500 ease-out hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#5d5c5d] focus:ring-offset-4 focus:ring-offset-[#f3efec]"
+                >
+                    <iframe
+                        src="/sphere?preview=1"
+                        title="Sphere transition preview"
+                        loading="lazy"
+                        tabindex="-1"
+                        class="pointer-events-none relative mx-auto block aspect-[1.08/1] w-full max-w-[720px] overflow-hidden border-0"
+                        aria-hidden="true"></iframe>
+                </a>
+
+                <a
+                    href="/eye"
+                    aria-label="Open square pupil eye animation"
+                    class="group block overflow-hidden rounded-[22px] bg-white p-[clamp(1.8rem,4vw,5rem)] transition-transform duration-500 ease-out hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-[#5d5c5d] focus:ring-offset-4 focus:ring-offset-[#f3efec] lg:col-span-2"
+                >
+                    <iframe
+                        src="/eye"
+                        title="Square pupil animation preview"
+                        loading="lazy"
+                        tabindex="-1"
+                        class="pointer-events-none relative mx-auto block aspect-[4/3] sm:aspect-video lg:aspect-[21/9] w-full max-w-none overflow-hidden border-0 rounded-[clamp(3.8rem,7vw,7.6rem)] bg-[#f5f5f5]"
+                        aria-hidden="true"></iframe>
+                </a>
+            </section>
         </main>
+
+        <script>
+            const canvas = document.getElementById("broke-preview");
+            const ctx = canvas.getContext("2d");
+            const panel = canvas.parentElement;
+            const letters = [
+                "B",
+                "R",
+                "O",
+                "K",
+                "E",
+                "N",
+                "B",
+                "R",
+                "O",
+                "K",
+                "E",
+                "N",
+            ];
+            const vertexCount = 12;
+            const membranePointCount = 132;
+            const loopDuration = 12.5;
+            const baseAngles = {
+                short: Math.PI * (7 / 6),
+                long: Math.PI * (11 / 6),
+            };
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let center = { x: 0, y: 0 };
+            let radius = 120;
+            let points = [];
+            let startTime = performance.now();
+
+            function resizePreview() {
+                const bounds = panel.getBoundingClientRect();
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = Math.max(1, bounds.width);
+                height = Math.max(1, bounds.height);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                center = { x: width / 2, y: height / 2 };
+                radius = Math.min(width, height) * 0.26;
+                createMembranePoints();
+            }
+
+            function createMembranePoints() {
+                points = [];
+                for (let i = 0; i < membranePointCount; i += 1) {
+                    const angle =
+                        Math.PI + (i / membranePointCount) * Math.PI * 2;
+                    points.push({
+                        angle,
+                        rest: dodecagonRadiusAt(angle),
+                        x: center.x,
+                        y: center.y,
+                    });
+                }
+            }
+
+            function dodecagonRadiusAt(angle) {
+                const sideAngle = (Math.PI * 2) / vertexCount;
+                const local =
+                    ((((angle - Math.PI) % sideAngle) + sideAngle) %
+                        sideAngle) -
+                    sideAngle / 2;
+                return (radius * Math.cos(sideAngle / 2)) / Math.cos(local);
+            }
+
+            function shortestAngle(a, b) {
+                return Math.atan2(Math.sin(a - b), Math.cos(a - b));
+            }
+
+            function easeInOutSine(value) {
+                return -(Math.cos(Math.PI * value) - 1) / 2;
+            }
+
+            function draw() {
+                const t = (performance.now() - startTime) / 1000;
+                const phase = ((t % loopDuration) / loopDuration) * Math.PI * 2;
+                const breathe = easeInOutSine((Math.sin(phase) + 1) / 2);
+                const shortAngle =
+                    baseAngles.short +
+                    phase * 0.9 +
+                    Math.sin(phase - 0.5) * 0.28 +
+                    Math.sin(phase * 2) * 0.08;
+                const longAngle =
+                    baseAngles.long +
+                    phase * 0.58 +
+                    Math.sin(phase + 0.8) * 0.42 -
+                    Math.sin(phase * 2.2) * 0.06;
+
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = "#CECAC9";
+                ctx.fillRect(0, 0, width, height);
+
+                drawMembrane(phase, breathe, shortAngle, longAngle);
+                drawHand(
+                    shortAngle,
+                    radius * 1.03,
+                    Math.max(10, radius * 0.075),
+                );
+                drawHand(longAngle, radius * 1.23, Math.max(8, radius * 0.058));
+                drawAnchor();
+
+                requestAnimationFrame(draw);
+            }
+
+            function drawMembrane(phase, breathe, shortAngle, longAngle) {
+                const handAngles = [shortAngle, longAngle];
+                const sag = Math.sin(phase - 0.7) * radius * 0.035;
+
+                points.forEach((point) => {
+                    let targetRadius = point.rest * (0.94 + breathe * 0.035);
+                    let tangent = 0;
+
+                    handAngles.forEach((angle, index) => {
+                        const angleDistance = Math.abs(
+                            shortestAngle(point.angle, angle),
+                        );
+                        const oppositeDistance = Math.abs(
+                            shortestAngle(point.angle, angle + Math.PI),
+                        );
+                        const tipPeak = Math.exp(
+                            -((angleDistance / 0.35) ** 2),
+                        );
+                        const shaftPull = Math.exp(
+                            -((angleDistance / 0.78) ** 2),
+                        );
+                        const backPinch = Math.exp(
+                            -((oppositeDistance / 0.7) ** 2),
+                        );
+                        targetRadius +=
+                            tipPeak * radius * (index === 0 ? 0.2 : 0.28);
+                        targetRadius += shaftPull * radius * 0.045;
+                        targetRadius -= backPinch * radius * 0.065;
+                        tangent +=
+                            Math.sin(phase + index * 1.4) *
+                            tipPeak *
+                            radius *
+                            0.025;
+                    });
+
+                    const wave =
+                        Math.sin(point.angle * 4 + phase * 1.4) * radius * 0.01;
+                    point.x =
+                        center.x +
+                        Math.cos(point.angle) * (targetRadius + wave) +
+                        Math.cos(point.angle + Math.PI / 2) * tangent;
+                    point.y =
+                        center.y +
+                        sag +
+                        Math.sin(point.angle) * (targetRadius + wave) +
+                        Math.sin(point.angle + Math.PI / 2) * tangent;
+                });
+
+                ctx.beginPath();
+                ctx.moveTo(points[0].x, points[0].y);
+                for (let i = 1; i < points.length; i += 1) {
+                    const prev = points[i - 1];
+                    const point = points[i];
+                    ctx.quadraticCurveTo(
+                        prev.x,
+                        prev.y,
+                        (prev.x + point.x) / 2,
+                        (prev.y + point.y) / 2,
+                    );
+                }
+                const last = points[points.length - 1];
+                const first = points[0];
+                ctx.quadraticCurveTo(
+                    last.x,
+                    last.y,
+                    (last.x + first.x) / 2,
+                    (last.y + first.y) / 2,
+                );
+                ctx.closePath();
+                ctx.fillStyle = "#E60000";
+                ctx.fill();
+            }
+
+            function drawLetters(shortAngle, longAngle) {
+                const fontSize = Math.max(14, radius * 0.15);
+                ctx.fillStyle = "#050505";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.font = `${fontSize}px "Archivo Black", sans-serif`;
+
+                for (let i = 0; i < vertexCount; i += 1) {
+                    const base = Math.PI + (i / vertexCount) * Math.PI * 2;
+                    const drift =
+                        Math.sin(shortestAngle(base, shortAngle)) * 0.02 +
+                        Math.sin(shortestAngle(base, longAngle)) * 0.025;
+                    const r = radius * (0.76 + drift);
+                    const x = center.x + Math.cos(base) * r;
+                    const y = center.y + Math.sin(base) * r;
+
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(base + Math.PI / 2 + drift);
+                    ctx.fillText(letters[i], 0, fontSize * 0.05);
+                    ctx.restore();
+                }
+            }
+
+            function drawHand(angle, length, thickness) {
+                ctx.save();
+                ctx.translate(
+                    center.x + Math.cos(angle) * (length / 2),
+                    center.y + Math.sin(angle) * (length / 2),
+                );
+                ctx.rotate(angle);
+                ctx.fillStyle = "#050505";
+                ctx.fillRect(-length / 2, -thickness / 2, length, thickness);
+                ctx.beginPath();
+                ctx.moveTo(length / 2 - thickness * 0.9, -thickness * 2);
+                ctx.lineTo(length / 2 + thickness * 2.3, 0);
+                ctx.lineTo(length / 2 - thickness * 0.9, thickness * 2);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawAnchor() {
+                ctx.beginPath();
+                ctx.arc(
+                    center.x,
+                    center.y,
+                    Math.max(8, radius * 0.08),
+                    0,
+                    Math.PI * 2,
+                );
+                ctx.fillStyle = "#CECAC9";
+                ctx.fill();
+            }
+
+            const observer = new ResizeObserver(resizePreview);
+            observer.observe(panel);
+            resizePreview();
+            requestAnimationFrame(draw);
+        </script>
     </body>
 </html>

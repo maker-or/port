@@ -1,0 +1,880 @@
+---
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>The Square Pupil</title>
+        <style>
+            :root {
+                color-scheme: light;
+                background: #dedede;
+            }
+
+            html,
+            body {
+                margin: 0;
+                min-height: 100%;
+                overflow: hidden;
+                background: #dedede;
+            }
+
+            body {
+                display: grid;
+                place-items: center;
+            }
+
+            .eye-frame {
+                position: relative;
+                width: 100vw;
+                height: 100vh;
+                overflow: hidden;
+                background:
+                    radial-gradient(
+                        circle at 50% 47%,
+                        #f4f4f4 0 19%,
+                        transparent 36%
+                    ),
+                    radial-gradient(
+                        ellipse at 50% 53%,
+                        #ffffff 0 34%,
+                        #eeeeee 56%,
+                        #d7d7d7 100%
+                    );
+            }
+
+            .eye-frame::after {
+                content: "";
+                position: absolute;
+                inset: -8%;
+                pointer-events: none;
+                background:
+                    radial-gradient(
+                        ellipse at 50% 45%,
+                        transparent 0 46%,
+                        rgb(255 255 255 / 0.54) 66%,
+                        rgb(255 255 255 / 0.9) 100%
+                    ),
+                    radial-gradient(
+                        ellipse at 50% 50%,
+                        transparent 0 55%,
+                        rgb(0 0 0 / 0.08) 100%
+                    );
+                mix-blend-mode: screen;
+                animation: breathe 7s infinite ease-in-out alternate;
+            }
+
+            @keyframes breathe {
+                0% {
+                    opacity: 0.7;
+                    transform: scale(0.98);
+                }
+                100% {
+                    opacity: 1;
+                    transform: scale(1.02);
+                }
+            }
+
+            svg {
+                position: absolute;
+                inset: 50% auto auto 50%;
+                width: min(122vw, 1560px);
+                height: auto;
+                aspect-ratio: 4 / 3;
+                display: block;
+                overflow: visible;
+                transform: translate(-50%, -50%);
+            }
+
+            @media (max-aspect-ratio: 4 / 3) {
+                svg {
+                    width: 128vw;
+                    height: auto;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main
+            class="eye-frame"
+            aria-label="Animated monochrome eye with a square pupil"
+        >
+            <svg
+                viewBox="0 0 960 720"
+                preserveAspectRatio="xMidYMid slice"
+                role="img"
+            >
+                <defs>
+                    <radialGradient id="skin-field" cx="47%" cy="48%" r="72%">
+                        <stop offset="0%" stop-color="#f7f7f7"></stop>
+                        <stop offset="42%" stop-color="#ededed"></stop>
+                        <stop offset="73%" stop-color="#d1d1d1"></stop>
+                        <stop offset="100%" stop-color="#bcbcbc"></stop>
+                    </radialGradient>
+
+                    <radialGradient id="sclera-shape" cx="51%" cy="49%" r="65%">
+                        <stop offset="0%" stop-color="#ffffff"></stop>
+                        <stop offset="20%" stop-color="#f2f2f2"></stop>
+                        <stop offset="45%" stop-color="#d1c9c9"></stop>
+                        <stop offset="70%" stop-color="#8a7373"></stop>
+                        <stop offset="90%" stop-color="#3d1f1f"></stop>
+                        <stop offset="100%" stop-color="#140202"></stop>
+                    </radialGradient>
+
+                    <radialGradient id="wetness" cx="50%" cy="36%" r="58%">
+                        <stop
+                            offset="0%"
+                            stop-color="#ffffff"
+                            stop-opacity="0.72"></stop>
+                        <stop
+                            offset="44%"
+                            stop-color="#ffffff"
+                            stop-opacity="0.18"></stop>
+                        <stop
+                            offset="100%"
+                            stop-color="#ffffff"
+                            stop-opacity="0"></stop>
+                    </radialGradient>
+
+                    <radialGradient id="glint" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="1"
+                        ></stop>
+                        <stop
+                            offset="40%"
+                            stop-color="#ffffff"
+                            stop-opacity="0.9"></stop>
+                        <stop
+                            offset="80%"
+                            stop-color="#ffffff"
+                            stop-opacity="0.2"></stop>
+                        <stop
+                            offset="100%"
+                            stop-color="#ffffff"
+                            stop-opacity="0"></stop>
+                    </radialGradient>
+
+                    <linearGradient
+                        id="upper-lid-shadow"
+                        x1="0%"
+                        x2="0%"
+                        y1="0%"
+                        y2="100%"
+                    >
+                        <stop
+                            offset="0%"
+                            stop-color="#111111"
+                            stop-opacity="0.52"></stop>
+                        <stop
+                            offset="45%"
+                            stop-color="#333333"
+                            stop-opacity="0.2"></stop>
+                        <stop
+                            offset="100%"
+                            stop-color="#ffffff"
+                            stop-opacity="0"></stop>
+                    </linearGradient>
+
+                    <linearGradient
+                        id="lower-lid-light"
+                        x1="0%"
+                        x2="0%"
+                        y1="0%"
+                        y2="100%"
+                    >
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"
+                        ></stop>
+                        <stop
+                            offset="52%"
+                            stop-color="#ffffff"
+                            stop-opacity="0.48"></stop>
+                        <stop
+                            offset="100%"
+                            stop-color="#6a6a6a"
+                            stop-opacity="0.14"></stop>
+                    </linearGradient>
+
+                    <filter
+                        id="graphite"
+                        x="-10%"
+                        y="-10%"
+                        width="120%"
+                        height="120%"
+                    >
+                        <feTurbulence
+                            type="fractalNoise"
+                            baseFrequency="0.92"
+                            numOctaves="5"
+                            seed="21"
+                            result="noise"></feTurbulence>
+                        <feColorMatrix
+                            in="noise"
+                            type="matrix"
+                            values="0 0 0 0 0.48 0 0 0 0 0.48 0 0 0 0 0.48 0 0 0 0.34 0"
+                            result="grain"></feColorMatrix>
+                        <feBlend in="SourceGraphic" in2="grain" mode="multiply"
+                        ></feBlend>
+                    </filter>
+
+                    <filter
+                        id="soft-shadow"
+                        x="-25%"
+                        y="-60%"
+                        width="150%"
+                        height="220%"
+                    >
+                        <feGaussianBlur stdDeviation="14"></feGaussianBlur>
+                    </filter>
+
+                    <filter
+                        id="crease-blur"
+                        x="-25%"
+                        y="-80%"
+                        width="150%"
+                        height="260%"
+                    >
+                        <feGaussianBlur stdDeviation="8"></feGaussianBlur>
+                    </filter>
+
+                    <filter
+                        id="pupil-soften"
+                        x="-15%"
+                        y="-15%"
+                        width="130%"
+                        height="130%"
+                    >
+                        <feGaussianBlur stdDeviation="2.5"></feGaussianBlur>
+                    </filter>
+
+                    <filter id="carved-red-pupil">
+                        <feOffset dx="0" dy="8"/>
+                        <feGaussianBlur stdDeviation="10" result="offset-blur"/>
+                        <feComposite operator="out" in="SourceGraphic" in2="offset-blur" result="inverse"/>
+                        <feFlood flood-color="#330000" flood-opacity="1" result="color"/>
+                        <feComposite operator="in" in="color" in2="inverse" result="shadow"/>
+                        <feComposite operator="over" in="shadow" in2="SourceGraphic"/>
+                    </filter>
+
+                    <filter id="chromatic">
+                        <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" in="SourceGraphic" result="red"/>
+                        <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" in="SourceGraphic" result="cyan"/>
+                        <feOffset in="red" dx="-3" dy="0" result="red-shifted"/>
+                        <feOffset in="cyan" dx="3" dy="0" result="cyan-shifted"/>
+                        <feBlend in="red-shifted" in2="cyan-shifted" mode="screen" result="blend1"/>
+                        <feBlend in="blend1" in2="SourceGraphic" mode="screen"/>
+                    </filter>
+
+                    <clipPath id="eyelid-clip">
+                        <path id="eyelid-path" d=""></path>
+                    </clipPath>
+
+                    <mask id="skin-not-eye">
+                        <rect width="960" height="720" fill="white"></rect>
+                        <path id="eye-hole-mask" d="" fill="black"></path>
+                    </mask>
+                </defs>
+
+                <rect
+                    x="-960"
+                    y="-720"
+                    width="2880"
+                    height="2160"
+                    fill="url(#skin-field)"
+                    filter="url(#graphite)"></rect>
+
+                <g id="skin-depth" mask="url(#skin-not-eye)">
+                    <ellipse
+                        cx="318"
+                        cy="236"
+                        rx="250"
+                        ry="142"
+                        fill="#262626"
+                        opacity="0.28"
+                        filter="url(#soft-shadow)"></ellipse>
+                    <ellipse
+                        cx="469"
+                        cy="275"
+                        rx="410"
+                        ry="158"
+                        fill="#ffffff"
+                        opacity="0.4"
+                        filter="url(#soft-shadow)"></ellipse>
+                    <ellipse
+                        cx="495"
+                        cy="440"
+                        rx="420"
+                        ry="156"
+                        fill="#ffffff"
+                        opacity="0.66"
+                        filter="url(#soft-shadow)"></ellipse>
+                    <path
+                        id="brow-pull"
+                        d="M 72 214 C 210 134 360 114 512 131 C 676 151 804 219 900 291"
+                        fill="none"
+                        stroke="#1c1c1c"
+                        stroke-width="44"
+                        stroke-linecap="round"
+                        opacity="0.18"
+                        filter="url(#soft-shadow)"></path>
+                    <path
+                        d="M 60 298 C 154 220 214 211 307 237"
+                        fill="none"
+                        stroke="#0f0f0f"
+                        stroke-width="46"
+                        stroke-linecap="round"
+                        opacity="0.25"
+                        filter="url(#soft-shadow)"></path>
+                </g>
+
+                <g clip-path="url(#eyelid-clip)">
+                    <ellipse
+                        cx="488"
+                        cy="354"
+                        rx="500"
+                        ry="302"
+                        fill="url(#sclera-shape)"></ellipse>
+                    <ellipse
+                        id="eye-wetness"
+                        cx="492"
+                        cy="294"
+                        rx="392"
+                        ry="147"
+                        fill="url(#wetness)"
+                        opacity="0.65"
+                        style="mix-blend-mode: screen;"></ellipse>
+                    <ellipse
+                        cx="120"
+                        cy="358"
+                        rx="160"
+                        ry="140"
+                        fill="#111111"
+                        opacity="0.65"
+                        filter="url(#soft-shadow)"
+                        style="mix-blend-mode: multiply;"></ellipse>
+                    <ellipse
+                        cx="840"
+                        cy="361"
+                        rx="150"
+                        ry="120"
+                        fill="#000000"
+                        opacity="0.5"
+                        filter="url(#soft-shadow)"
+                        style="mix-blend-mode: multiply;"></ellipse>
+                    <path
+                        d="M 102 366 C 243 240 324 222 488 231 C 670 241 807 298 884 374 C 770 470 647 508 488 506 C 306 503 201 465 102 366 Z"
+                        fill="url(#upper-lid-shadow)"
+                        opacity="0.75"
+                        style="mix-blend-mode: multiply;"></path>
+                    <path
+                        d="M 111 373 C 254 489 393 529 553 506 C 681 488 786 442 875 373 C 752 537 610 590 451 570 C 308 552 200 488 111 373 Z"
+                        fill="url(#lower-lid-light)"
+                        opacity="0.55"
+                        style="mix-blend-mode: overlay;"></path>
+
+                    <g id="pupil-parallax">
+                        <g id="pupil-group">
+                            <!-- Emissive Glow Backdrop -->
+                            <ellipse cx="486" cy="350" rx="120" ry="140" fill="#ff2a2a" opacity="0.3" filter="url(#soft-shadow)" style="mix-blend-mode: screen;"></ellipse>
+                            <ellipse
+                                id="pupil-square"
+                                cx="486"
+                                cy="350"
+                                rx="100"
+                                ry="120"
+                                fill="#E60000"
+                                filter="url(#carved-red-pupil)"
+                                style="mix-blend-mode: multiply;"></ellipse>
+                            <!-- Deep Iris Crater Layers -->
+                            <ellipse cx="486" cy="350" rx="190" ry="210" fill="#000000" opacity="0.15" filter="url(#pupil-soften)"></ellipse>
+                            <ellipse cx="486" cy="350" rx="165" ry="185" fill="#000000" opacity="0.25" filter="url(#pupil-soften)"></ellipse>
+                            <ellipse cx="486" cy="350" rx="130" ry="150" fill="#000000" opacity="0.4" filter="url(#pupil-soften)"></ellipse>
+                            <circle
+                                id="cornea-glint"
+                                cx="512"
+                                cy="310"
+                                r="16"
+                                fill="url(#glint)"
+                                filter="url(#chromatic)"></circle>
+                        </g>
+                    </g>
+                </g>
+
+                <path
+                    id="upper-lid"
+                    d=""
+                    fill="none"
+                    stroke="#000000"
+                    stroke-width="35"
+                    stroke-linecap="round"
+                    opacity="0.85"
+                    filter="url(#crease-blur)"
+                    style="mix-blend-mode: multiply;"></path>
+                <path
+                    id="upper-lid-edge"
+                    d=""
+                    fill="none"
+                    stroke="#050505"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    opacity="0.42"
+                    filter="url(#crease-blur)"></path>
+                <path
+                    id="lower-lid"
+                    d=""
+                    fill="none"
+                    stroke="#2f2f2f"
+                    stroke-width="18"
+                    stroke-linecap="round"
+                    opacity="0.33"
+                    filter="url(#crease-blur)"></path>
+                <path
+                    id="upper-crease"
+                    d=""
+                    fill="none"
+                    stroke="#0a0a0a"
+                    stroke-width="32"
+                    stroke-linecap="round"
+                    opacity="0.65"
+                    filter="url(#soft-shadow)"
+                    style="mix-blend-mode: multiply;"></path>
+                <path
+                    id="lower-crease"
+                    d=""
+                    fill="none"
+                    stroke="#111111"
+                    stroke-width="24"
+                    stroke-linecap="round"
+                    opacity="0.45"
+                    filter="url(#soft-shadow)"
+                    style="mix-blend-mode: multiply;"></path>
+
+                <rect
+                    width="960"
+                    height="720"
+                    fill="transparent"
+                    filter="url(#graphite)"
+                    opacity="0.24"></rect>
+            </svg>
+        </main>
+
+        <script>
+            import { gsap } from "gsap";
+
+            const eye = {
+                neutral:
+                    "M 91 367 C 203 280 325 270 491 275 C 674 280 817 300 895 371 C 812 430 675 440 493 440 C 302 440 188 410 91 367 Z",
+                right: "M 102 366 C 230 290 343 280 501 285 C 664 290 796 310 873 366 C 781 425 654 435 496 435 C 312 435 207 415 102 366 Z",
+                wide: "M 76 363 C 191 250 333 240 496 245 C 684 250 830 280 914 369 C 812 450 670 460 490 460 C 299 460 176 430 76 363 Z",
+                up: "M 85 341 C 201 260 339 250 501 255 C 688 260 823 290 902 343 C 809 415 672 425 497 425 C 315 425 193 400 85 341 Z",
+                alarm: "M 70 363 C 187 235 342 225 503 230 C 705 235 847 270 919 366 C 808 465 667 475 488 475 C 289 475 163 445 70 363 Z",
+            };
+
+            const upper = {
+                neutral:
+                    "M 91 367 C 203 280 325 270 491 275 C 674 280 817 300 895 371",
+                right: "M 102 366 C 230 290 343 280 501 285 C 664 290 796 310 873 366",
+                wide: "M 76 363 C 191 250 333 240 496 245 C 684 250 830 280 914 369",
+                up: "M 85 341 C 201 260 339 250 501 255 C 688 260 823 290 902 343",
+                alarm: "M 70 363 C 187 235 342 225 503 230 C 705 235 847 270 919 366",
+            };
+
+            const lower = {
+                neutral:
+                    "M 91 367 C 188 410 302 440 493 440 C 675 440 812 430 895 371",
+                right: "M 102 366 C 207 415 312 435 496 435 C 654 435 781 425 873 366",
+                wide: "M 76 363 C 176 430 299 460 490 460 C 670 460 812 450 914 369",
+                up: "M 85 341 C 193 400 315 425 497 425 C 672 425 809 415 902 343",
+                alarm: "M 70 363 C 163 445 289 475 488 475 C 667 475 808 465 919 366",
+            };
+
+            const crease = {
+                upperNeutral:
+                    "M 66 282 C 220 180 378 170 538 175 C 696 180 807 240 909 330",
+                upperRight:
+                    "M 76 293 C 239 190 382 180 535 185 C 688 190 788 250 889 341",
+                upperWide:
+                    "M 54 269 C 218 150 386 140 552 145 C 718 150 830 210 929 320",
+                upperUp:
+                    "M 59 269 C 221 160 386 150 547 155 C 712 160 827 220 923 300",
+                upperAlarm:
+                    "M 48 260 C 220 135 398 125 564 130 C 737 135 849 200 933 320",
+                lowerNeutral:
+                    "M 121 448 C 257 520 439 530 636 510 C 752 490 835 440 898 399",
+                lowerRight:
+                    "M 142 435 C 291 510 450 520 626 500 C 744 480 822 430 878 380",
+                lowerWide:
+                    "M 95 480 C 252 540 445 550 637 530 C 769 510 861 460 925 410",
+                lowerUp:
+                    "M 118 450 C 271 500 451 510 631 490 C 761 470 848 420 912 376",
+                lowerAlarm:
+                    "M 87 500 C 253 560 454 570 648 550 C 779 530 875 480 930 410",
+            };
+
+            const setEye = (state) => {
+                gsap.set(["#eyelid-path", "#eye-hole-mask"], {
+                    attr: { d: eye[state] },
+                });
+                gsap.set(["#upper-lid", "#upper-lid-edge"], {
+                    attr: { d: upper[state] },
+                });
+                gsap.set("#lower-lid", { attr: { d: lower[state] } });
+            };
+
+            setEye("neutral");
+            gsap.set("#upper-crease", { attr: { d: crease.upperNeutral } });
+            gsap.set("#lower-crease", { attr: { d: crease.lowerNeutral } });
+            gsap.set("#pupil-group", {
+                x: 18,
+                y: -2,
+                scale: 1,
+                transformOrigin: "486px 350px",
+            });
+
+            const snap = "cubic-bezier(0.88, 0, 0.12, 1)";
+            const tl = gsap.timeline({
+                repeat: -1,
+                defaults: { overwrite: "auto" },
+            });
+
+            tl.to({}, { duration: 0.85 });
+
+            tl.to(
+                "#pupil-group",
+                { x: 128, y: 4, duration: 0.12, ease: snap },
+                0.9,
+            )
+                .to(
+                    "#pupil-scale",
+                    { scale: 0.95, duration: 0.3, ease: "sine.inOut" },
+                    0.9,
+                )
+                .to(
+                    "#cornea-glint",
+                    { x: -16, y: 2, duration: 0.12, ease: snap },
+                    0.9,
+                )
+                .to(
+                    ["#eyelid-path", "#eye-hole-mask"],
+                    {
+                        attr: { d: eye.right },
+                        duration: 0.18,
+                        ease: "power4.out",
+                    },
+                    0.9,
+                )
+                .to(
+                    ["#upper-lid", "#upper-lid-edge"],
+                    {
+                        attr: { d: upper.right },
+                        duration: 0.18,
+                        ease: "power4.out",
+                    },
+                    0.9,
+                )
+                .to(
+                    "#lower-lid",
+                    {
+                        attr: { d: lower.right },
+                        duration: 0.18,
+                        ease: "power4.out",
+                    },
+                    0.9,
+                )
+                .to(
+                    "#upper-crease",
+                    {
+                        attr: { d: crease.upperRight },
+                        duration: 0.18,
+                        ease: "power4.out",
+                    },
+                    0.9,
+                )
+                .to(
+                    "#lower-crease",
+                    {
+                        attr: { d: crease.lowerRight },
+                        duration: 0.18,
+                        ease: "power4.out",
+                    },
+                    0.9,
+                );
+
+            tl.to(
+                "#pupil-group",
+                { x: -42, y: -2, duration: 0.16, ease: "back.out(1.65)" },
+                1.72,
+            )
+                .to(
+                    "#pupil-scale",
+                    { scale: 0.85, duration: 0.3, ease: "sine.inOut" },
+                    1.72,
+                )
+                .to(
+                    "#cornea-glint",
+                    { x: 9, y: 1, duration: 0.16, ease: "back.out(1.65)" },
+                    1.72,
+                )
+                .to(
+                    ["#eyelid-path", "#eye-hole-mask"],
+                    { attr: { d: eye.wide }, duration: 0.24, ease: "expo.out" },
+                    1.72,
+                )
+                .to(
+                    ["#upper-lid", "#upper-lid-edge"],
+                    {
+                        attr: { d: upper.wide },
+                        duration: 0.24,
+                        ease: "expo.out",
+                    },
+                    1.72,
+                )
+                .to(
+                    "#lower-lid",
+                    {
+                        attr: { d: lower.wide },
+                        duration: 0.24,
+                        ease: "expo.out",
+                    },
+                    1.72,
+                )
+                .to(
+                    "#upper-crease",
+                    {
+                        attr: { d: crease.upperWide },
+                        duration: 0.24,
+                        ease: "expo.out",
+                    },
+                    1.72,
+                )
+                .to(
+                    "#lower-crease",
+                    {
+                        attr: { d: crease.lowerWide },
+                        duration: 0.24,
+                        ease: "expo.out",
+                    },
+                    1.72,
+                );
+
+            tl.to(
+                "#pupil-group",
+                { x: 15, y: -72, duration: 0.36, ease: "power2.inOut" },
+                2.72,
+            )
+                .to(
+                    "#pupil-scale",
+                    { scale: 0.9, duration: 0.4, ease: "sine.inOut" },
+                    2.72,
+                )
+                .to(
+                    "#cornea-glint",
+                    { x: -3, y: 12, duration: 0.36, ease: "power2.inOut" },
+                    2.72,
+                )
+                .to(
+                    ["#eyelid-path", "#eye-hole-mask"],
+                    {
+                        attr: { d: eye.up },
+                        duration: 0.36,
+                        ease: "power2.inOut",
+                    },
+                    2.72,
+                )
+                .to(
+                    ["#upper-lid", "#upper-lid-edge"],
+                    {
+                        attr: { d: upper.up },
+                        duration: 0.36,
+                        ease: "power2.inOut",
+                    },
+                    2.72,
+                )
+                .to(
+                    "#lower-lid",
+                    {
+                        attr: { d: lower.up },
+                        duration: 0.36,
+                        ease: "power2.inOut",
+                    },
+                    2.72,
+                )
+                .to(
+                    "#upper-crease",
+                    {
+                        attr: { d: crease.upperUp },
+                        duration: 0.36,
+                        ease: "power2.inOut",
+                    },
+                    2.72,
+                )
+                .to(
+                    "#lower-crease",
+                    {
+                        attr: { d: crease.lowerUp },
+                        duration: 0.36,
+                        ease: "power2.inOut",
+                    },
+                    2.72,
+                );
+
+            tl.to(
+                "#pupil-group",
+                { x: 0, y: 0, duration: 0.1, ease: snap },
+                3.74,
+            )
+                .to(
+                    "#pupil-scale",
+                    { scale: 0.7, duration: 0.3, ease: "sine.inOut" },
+                    3.74,
+                )
+                .to(
+                    "#cornea-glint",
+                    { x: 0, y: 0, duration: 0.1, ease: snap },
+                    3.74,
+                )
+                .to(
+                    ["#eyelid-path", "#eye-hole-mask"],
+                    {
+                        attr: { d: eye.alarm },
+                        duration: 0.16,
+                        ease: "expo.out",
+                    },
+                    3.74,
+                )
+                .to(
+                    ["#upper-lid", "#upper-lid-edge"],
+                    {
+                        attr: { d: upper.alarm },
+                        duration: 0.16,
+                        ease: "expo.out",
+                    },
+                    3.74,
+                )
+                .to(
+                    "#lower-lid",
+                    {
+                        attr: { d: lower.alarm },
+                        duration: 0.16,
+                        ease: "expo.out",
+                    },
+                    3.74,
+                )
+                .to(
+                    "#upper-crease",
+                    {
+                        attr: { d: crease.upperAlarm },
+                        duration: 0.16,
+                        ease: "expo.out",
+                    },
+                    3.74,
+                )
+                .to(
+                    "#lower-crease",
+                    {
+                        attr: { d: crease.lowerAlarm },
+                        duration: 0.16,
+                        ease: "expo.out",
+                    },
+                    3.74,
+                );
+
+            tl.to(
+                "#pupil-group",
+                { x: 3, y: -2, duration: 0.08, ease: "none" },
+                4.8,
+            )
+                .to(
+                    "#pupil-group",
+                    { x: -2, y: 1, duration: 0.08, ease: "none" },
+                    4.96,
+                )
+                .to(
+                    "#pupil-group",
+                    { x: 2, y: 2, duration: 0.08, ease: "none" },
+                    5.12,
+                )
+                .to(
+                    "#pupil-group",
+                    { x: 0, y: 0, duration: 0.08, ease: "none" },
+                    5.28,
+                );
+
+            tl.to(
+                "#pupil-group",
+                { x: 18, y: -2, duration: 0.62, ease: "power2.inOut" },
+                5.78,
+            )
+                .to(
+                    "#pupil-scale",
+                    { scale: 1, duration: 0.62, ease: "sine.inOut" },
+                    5.78,
+                )
+                .to(
+                    "#cornea-glint",
+                    { x: 0, y: 0, duration: 0.62, ease: "power2.inOut" },
+                    5.78,
+                )
+                .to(
+                    ["#eyelid-path", "#eye-hole-mask"],
+                    {
+                        attr: { d: eye.neutral },
+                        duration: 0.62,
+                        ease: "power2.inOut",
+                    },
+                    5.78,
+                )
+                .to(
+                    ["#upper-lid", "#upper-lid-edge"],
+                    {
+                        attr: { d: upper.neutral },
+                        duration: 0.62,
+                        ease: "power2.inOut",
+                    },
+                    5.78,
+                )
+                .to(
+                    "#lower-lid",
+                    {
+                        attr: { d: lower.neutral },
+                        duration: 0.62,
+                        ease: "power2.inOut",
+                    },
+                    5.78,
+                )
+                .to(
+                    "#upper-crease",
+                    {
+                        attr: { d: crease.upperNeutral },
+                        duration: 0.62,
+                        ease: "power2.inOut",
+                    },
+                    5.78,
+                )
+                .to(
+                    "#lower-crease",
+                    {
+                        attr: { d: crease.lowerNeutral },
+                        duration: 0.62,
+                        ease: "power2.inOut",
+                    },
+                    5.78,
+                )
+                .to({}, { duration: 0.7 });
+
+            // Shimmering wetness
+            gsap.to("#eye-wetness", {
+                opacity: 0.85,
+                duration: 1.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut",
+            });
+
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                tl.pause(0);
+            }
+        </script>
+    </body>
+</html>
